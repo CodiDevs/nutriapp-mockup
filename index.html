@@ -1,0 +1,554 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>NutriApp — Maquetado v2</title>
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#3DAA6D">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Nunito:wght@400;600;700;800&display=swap');
+
+:root{
+  --cream:#FFFBF2;
+  --leaf:#3DAA6D;
+  --leaf-dark:#2A8354;
+  --mango:#FF9F40;
+  --mango-dark:#E3852B;
+  --berry:#F2545B;
+  --sky:#2FA8D6;
+  --ink:#22301F;
+  --ink-soft:#5C6B57;
+  --line:#E7E0CC;
+  --card:#FFFFFF;
+  --locked:#D8D2BE;
+}
+*{box-sizing:border-box;}
+body{margin:0;background:#EFE9D8;font-family:'Nunito',sans-serif;color:var(--ink);display:flex;justify-content:center;padding:32px 12px;}
+.stage{display:flex;flex-direction:column;align-items:center;gap:14px;}
+.device{position:relative;width:360px;height:740px;background:var(--cream);border-radius:44px;border:8px solid #2A2A2A;overflow:hidden;box-shadow:0 18px 40px rgba(0,0,0,0.18);}
+.notch{position:absolute;top:0;left:50%;transform:translateX(-50%);width:130px;height:24px;background:#2A2A2A;border-radius:0 0 16px 16px;z-index:30;}
+.statusbar{position:relative;z-index:5;display:flex;justify-content:space-between;align-items:center;padding:14px 22px 4px;font-weight:800;font-size:13px;}
+
+.screen{position:absolute;top:34px;left:0;right:0;bottom:0;display:none;overflow-y:auto;background:var(--cream);}
+.screen.active{display:block;}
+.screen.has-nav{bottom:78px;}
+.scr-pad{padding:0 20px 24px;}
+
+/* onboarding shared */
+.center-col{height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:0 28px;gap:10px;}
+.logo{font-family:'Baloo 2',sans-serif;font-weight:800;font-size:30px;color:var(--leaf-dark);}
+.big-face{font-size:70px;}
+.msg{font-weight:700;color:var(--ink-soft);font-size:14px;line-height:1.5;}
+
+.btn{display:inline-block;font-family:'Baloo 2',sans-serif;font-weight:700;font-size:14px;border:none;border-radius:16px;padding:13px 22px;cursor:pointer;color:#fff;background:var(--leaf);box-shadow:0 4px 0 var(--leaf-dark);width:100%;}
+.btn:active{transform:translateY(2px);box-shadow:0 2px 0 var(--leaf-dark);}
+.btn.mango{background:var(--mango);box-shadow:0 4px 0 var(--mango-dark);}
+.btn.mango:active{box-shadow:0 2px 0 var(--mango-dark);}
+.btn.ghost{background:var(--card);color:var(--leaf-dark);border:2px solid var(--line);box-shadow:none;}
+
+.field{margin-bottom:12px;text-align:left;}
+.field label{display:block;font-weight:800;font-size:12px;color:var(--ink-soft);margin-bottom:4px;}
+.field input{width:100%;border:2px solid var(--line);border-radius:12px;padding:10px 12px;font-family:'Nunito',sans-serif;font-weight:700;font-size:14px;background:var(--card);color:var(--ink);}
+
+.subheader{display:flex;align-items:center;gap:10px;padding:8px 20px 12px;}
+.subheader .back{font-size:20px;background:var(--card);border:2px solid var(--line);border-radius:12px;width:34px;height:34px;display:flex;align-items:center;justify-content:center;cursor:pointer;}
+.subheader h1{font-family:'Baloo 2',sans-serif;font-size:16px;margin:0;color:var(--ink);}
+
+.card{background:var(--card);border:2px solid var(--line);border-radius:18px;padding:16px;margin-bottom:14px;}
+.imc-num{font-family:'Baloo 2',sans-serif;font-size:44px;color:var(--leaf-dark);text-align:center;}
+.imc-tag{text-align:center;font-weight:800;color:var(--mango-dark);background:#FFF1E0;border-radius:12px;padding:6px;font-size:13px;margin-top:4px;}
+
+.mod-card{display:flex;align-items:center;gap:14px;background:var(--card);border:2px solid var(--line);border-radius:18px;padding:14px;margin-bottom:12px;cursor:pointer;}
+.mod-card .ic{font-size:30px;}
+.mod-card h3{margin:0;font-family:'Baloo 2',sans-serif;font-size:15px;}
+.mod-card p{margin:2px 0 0;font-size:12px;color:var(--ink-soft);font-weight:700;}
+.mod-card.locked{opacity:0.5;cursor:default;}
+
+.topbar{display:flex;align-items:center;justify-content:space-between;padding:6px 2px 10px;}
+.pill{display:flex;align-items:center;gap:5px;background:var(--card);border:2px solid var(--line);border-radius:20px;padding:5px 10px;font-family:'Baloo 2',sans-serif;font-weight:700;font-size:13px;}
+.pill.coin{color:#B8860B;}
+.pill.heart{color:var(--berry);}
+.pill.streak{color:var(--mango-dark);}
+.hello{font-family:'Baloo 2',sans-serif;font-weight:700;font-size:20px;color:var(--leaf-dark);margin:4px 0 2px;}
+.sub{color:var(--ink-soft);font-size:12.5px;font-weight:700;margin:0 0 10px;}
+
+.mission{background:linear-gradient(180deg,#FFF6E6,#FFEFD1);border:2px solid #F5D9A0;border-radius:18px;padding:14px;margin-bottom:14px;}
+.mission b{display:block;font-family:'Baloo 2',sans-serif;font-size:14px;margin-bottom:2px;}
+.mission span{font-size:12px;color:var(--ink-soft);font-weight:700;display:block;margin-bottom:10px;}
+.chiprow{display:flex;gap:8px;}
+.chip{flex:1;background:var(--card);border:2px solid var(--line);border-radius:14px;padding:10px 6px;text-align:center;font-family:'Baloo 2',sans-serif;font-weight:700;font-size:12px;cursor:pointer;}
+
+/* sendero */
+.path-wrap{position:relative;padding:20px 0 40px;min-height:900px;}
+.decor{position:absolute;font-size:26px;opacity:0.9;z-index:0;}
+.node-row{position:relative;display:flex;align-items:center;gap:14px;margin:22px 0;z-index:1;}
+.node-row.right{flex-direction:row-reverse;}
+.node{width:64px;height:64px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:28px;flex-shrink:0;border:3px solid var(--leaf-dark);background:linear-gradient(180deg,#59C583,var(--leaf));box-shadow:0 4px 0 var(--leaf-dark);position:relative;cursor:pointer;}
+.node.locked{background:var(--locked);border-color:#B9B39E;box-shadow:0 4px 0 #B9B39E;color:#8B8570;}
+.node.current::after{content:'';position:absolute;inset:-7px;border-radius:50%;border:3px dashed var(--mango);}
+.node-label{font-family:'Baloo 2',sans-serif;font-weight:700;font-size:13px;color:var(--ink);background:var(--card);border:2px solid var(--line);border-radius:14px;padding:8px 12px;flex:1;}
+.node-label small{display:block;color:var(--ink-soft);font-family:'Nunito',sans-serif;font-weight:700;font-size:11px;margin-top:1px;}
+.mascot-bubble{position:relative;z-index:1;margin:6px 0 10px;background:var(--card);border:2px solid var(--sky);border-radius:16px;padding:12px 14px;display:flex;gap:10px;align-items:center;}
+.mascot-bubble .face{font-size:32px;}
+.mascot-bubble p{margin:0;font-weight:700;font-size:12.5px;}
+
+/* nivel detail */
+.level-hero{text-align:center;padding:10px 0 4px;}
+.level-hero .ic{font-size:56px;}
+.level-hero h2{font-family:'Baloo 2',sans-serif;margin:6px 0 2px;font-size:18px;}
+.level-hero p{margin:0;color:var(--ink-soft);font-weight:700;font-size:13px;}
+.stat-row{display:flex;gap:10px;margin:16px 0;}
+.stat-box{flex:1;background:var(--card);border:2px solid var(--line);border-radius:14px;padding:12px;text-align:center;}
+.stat-box b{display:block;font-family:'Baloo 2',sans-serif;font-size:17px;color:var(--leaf-dark);}
+.stat-box span{font-size:11px;color:var(--ink-soft);font-weight:700;}
+
+/* lista actividades */
+.act-row{display:flex;align-items:center;gap:12px;background:var(--card);border:2px solid var(--line);border-radius:16px;padding:12px 14px;margin-bottom:10px;cursor:pointer;}
+.act-row .ic{font-size:26px;width:40px;height:40px;border-radius:50%;background:#EAF7EF;display:flex;align-items:center;justify-content:center;}
+.act-row.done .ic{background:var(--leaf);color:#fff;}
+.act-row h4{margin:0;font-family:'Baloo 2',sans-serif;font-size:13.5px;}
+.act-row p{margin:1px 0 0;font-size:11px;color:var(--ink-soft);font-weight:700;}
+.check{margin-left:auto;font-size:18px;color:var(--leaf);}
+
+/* actividad screens */
+.quiz-card{background:var(--card);border:2px solid var(--line);border-radius:20px;padding:18px;margin-bottom:14px;}
+.quiz-progress{display:flex;gap:5px;margin-bottom:14px;}
+.quiz-progress span{height:6px;flex:1;border-radius:4px;background:var(--line);}
+.quiz-progress span.done{background:var(--leaf);}
+.quiz-food{font-size:52px;text-align:center;margin:6px 0 4px;}
+.quiz-q{font-family:'Baloo 2',sans-serif;font-weight:700;font-size:15.5px;text-align:center;margin:0 0 16px;}
+.opt-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
+.opt{border:2px solid var(--line);background:var(--cream);border-radius:14px;padding:10px 8px;text-align:center;font-family:'Baloo 2',sans-serif;font-weight:600;font-size:12.5px;cursor:pointer;}
+.opt.right{border-color:var(--leaf);background:#EAF7EF;color:var(--leaf-dark);}
+.vf-btns-row{display:flex;gap:10px;margin-top:6px;}
+.vf-big{flex:1;font-family:'Baloo 2',sans-serif;font-weight:700;border-radius:14px;padding:12px;border:2px solid var(--line);background:var(--cream);cursor:pointer;}
+.blank{display:inline-block;min-width:70px;border-bottom:3px dashed var(--mango);text-align:center;font-weight:800;color:var(--mango-dark);}
+.fill-sentence{font-family:'Baloo 2',sans-serif;font-size:15px;text-align:center;line-height:1.8;margin-bottom:16px;}
+.word-bank{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;}
+.word-chip{background:var(--card);border:2px solid var(--leaf);color:var(--leaf-dark);border-radius:12px;padding:7px 12px;font-family:'Baloo 2',sans-serif;font-weight:700;font-size:12.5px;}
+.choice-row{display:flex;gap:10px;}
+.choice-box{flex:1;background:var(--cream);border:2px solid var(--line);border-radius:16px;padding:12px;text-align:center;cursor:pointer;}
+.choice-box .ems{font-size:26px;margin-bottom:4px;}
+.choice-box.right{border-color:var(--leaf);background:#EAF7EF;}
+.wheel{width:170px;height:170px;border-radius:50%;margin:6px auto 16px;background:conic-gradient(var(--leaf) 0 60deg,var(--mango) 60deg 120deg,var(--sky) 120deg 180deg,var(--berry) 180deg 240deg,#B98CE0 240deg 300deg,#D9C86A 300deg 360deg);display:flex;align-items:center;justify-content:center;position:relative;}
+.wheel .pin{position:absolute;top:-8px;font-size:22px;}
+.wheel span{background:#fff;border-radius:50%;width:56px;height:56px;display:flex;align-items:center;justify-content:center;font-size:26px;}
+.memory-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;}
+.mem-card{aspect-ratio:1;border-radius:12px;background:var(--leaf);display:flex;align-items:center;justify-content:center;font-size:22px;border:2px solid var(--leaf-dark);cursor:pointer;}
+.mem-card.back{background:var(--card);border-color:var(--line);color:transparent;}
+.mem-card.matched{background:#EAF7EF;border-color:var(--leaf);}
+
+/* recompensa */
+.reward-wrap{height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;text-align:center;padding:0 24px;}
+.reward-wrap .big{font-size:60px;}
+.reward-wrap h2{font-family:'Baloo 2',sans-serif;color:var(--leaf-dark);margin:0;font-size:22px;}
+.reward-grid{display:flex;gap:14px;margin:12px 0 20px;}
+.reward-item{background:var(--card);border:2px solid var(--line);border-radius:16px;padding:14px 16px;text-align:center;}
+.reward-item .ic{font-size:26px;}
+.reward-item b{display:block;font-family:'Baloo 2',sans-serif;font-size:15px;margin-top:2px;}
+
+/* perfil */
+.profile-head{display:flex;align-items:center;gap:14px;margin-bottom:16px;}
+.avatar{width:66px;height:66px;border-radius:50%;background:var(--mango);display:flex;align-items:center;justify-content:center;font-size:34px;border:3px solid var(--mango-dark);}
+.profile-head h2{font-family:'Baloo 2',sans-serif;font-size:18px;margin:0;}
+.profile-head p{margin:2px 0 0;font-size:12.5px;color:var(--ink-soft);font-weight:700;}
+.stat-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-bottom:16px;}
+.stat-grid .s{background:var(--card);border:2px solid var(--line);border-radius:14px;padding:10px 6px;text-align:center;}
+.stat-grid .s b{display:block;font-family:'Baloo 2',sans-serif;font-size:15px;color:var(--leaf-dark);}
+.stat-grid .s span{font-size:10px;color:var(--ink-soft);font-weight:700;}
+.section-title{font-family:'Baloo 2',sans-serif;font-weight:700;font-size:14.5px;margin:14px 2px 8px;display:flex;justify-content:space-between;align-items:center;}
+.section-title a{font-size:12px;color:var(--sky);font-weight:800;cursor:pointer;}
+.medal-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;}
+.medal{background:var(--card);border:2px solid var(--line);border-radius:14px;padding:10px 4px;text-align:center;}
+.medal .ico{font-size:26px;}
+.medal p{margin:4px 0 0;font-size:10px;font-weight:800;line-height:1.2;}
+.medal.locked{opacity:0.45;}
+
+/* medallas detalle */
+.medal-row{display:flex;align-items:center;gap:12px;background:var(--card);border:2px solid var(--line);border-radius:16px;padding:12px 14px;margin-bottom:10px;}
+.medal-row .ico{font-size:28px;width:44px;text-align:center;}
+.medal-row h4{margin:0;font-family:'Baloo 2',sans-serif;font-size:13.5px;}
+.medal-row p{margin:1px 0 0;font-size:11px;color:var(--ink-soft);font-weight:700;}
+.badge{margin-left:auto;font-size:10.5px;font-weight:800;padding:4px 8px;border-radius:10px;}
+.badge.ok{background:#EAF7EF;color:var(--leaf-dark);}
+.badge.no{background:#F1EEE2;color:#8B8570;}
+
+/* recompensas / ranking */
+.next-prize{background:linear-gradient(180deg,#FFF6E6,#FFEFD1);border:2px solid #F5D9A0;border-radius:18px;padding:14px;margin-bottom:14px;text-align:center;}
+.next-prize .ic{font-size:34px;}
+.next-prize b{display:block;font-family:'Baloo 2',sans-serif;font-size:14px;margin:4px 0 2px;}
+.next-prize span{font-size:11.5px;color:var(--ink-soft);font-weight:700;}
+.track{height:12px;border-radius:8px;background:var(--line);overflow:hidden;margin-top:8px;}
+.track i{display:block;height:100%;background:var(--mango);border-radius:8px;}
+.rank-row{display:flex;align-items:center;gap:12px;background:var(--card);border:2px solid var(--line);border-radius:16px;padding:12px 14px;margin-bottom:10px;}
+.rank-row.me{border-color:var(--leaf);background:#EAF7EF;}
+.rank-row .pos{font-size:22px;width:30px;text-align:center;}
+.rank-row h4{margin:0;font-family:'Baloo 2',sans-serif;font-size:13.5px;}
+.rank-row span{font-size:11px;color:var(--ink-soft);font-weight:700;}
+.rank-row b{margin-left:auto;font-family:'Baloo 2',sans-serif;color:var(--leaf-dark);}
+
+/* nav */
+.bottom-nav{position:absolute;bottom:0;left:0;right:0;height:78px;background:var(--card);border-top:2px solid var(--line);display:none;z-index:10;}
+.bottom-nav label{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font-family:'Baloo 2',sans-serif;font-weight:700;font-size:11px;color:var(--ink-soft);cursor:pointer;}
+.bottom-nav label .ic{font-size:22px;}
+.bottom-nav label.active{color:var(--leaf-dark);}
+</style>
+</head>
+<body>
+<div class="stage">
+<div class="device">
+  <div class="notch"></div>
+  <div class="statusbar"><span>9:41</span><span>🔋 100%</span></div>
+
+  <!-- SPLASH -->
+  <div class="screen active" id="scr-splash">
+    <div class="center-col">
+      <div class="logo">🥦 NutriApp</div>
+      <div class="big-face">🦸</div>
+      <p class="msg">¡Aprende a comer sano y a moverte jugando!</p>
+      <button class="btn" style="margin-top:10px" onclick="go('registro')">Comenzar</button>
+    </div>
+  </div>
+
+  <!-- REGISTRO -->
+  <div class="screen" id="scr-registro">
+    <div class="subheader"><span class="back" onclick="back()">←</span><h1>Cuéntanos de ti</h1></div>
+    <div class="scr-pad">
+      <div class="field"><label>Nombre</label><input id="r-nombre" placeholder="Sofía" value="Sofía"></div>
+      <div class="field"><label>Edad</label><input id="r-edad" type="number" placeholder="8" value="8"></div>
+      <div class="field"><label>Peso (kg)</label><input id="r-peso" type="number" placeholder="28" value="28"></div>
+      <div class="field"><label>Estatura (cm)</label><input id="r-estatura" type="number" placeholder="128" value="128"></div>
+      <button class="btn" style="margin-top:6px" onclick="calcularIMC()">Continuar</button>
+    </div>
+  </div>
+
+  <!-- IMC -->
+  <div class="screen" id="scr-imc">
+    <div class="subheader"><span class="back" onclick="back()">←</span><h1>Tu estado nutricional</h1></div>
+    <div class="scr-pad">
+      <div class="card">
+        <div class="imc-num" id="imc-valor">16.4</div>
+        <div style="text-align:center;font-weight:800;font-size:12px;color:var(--ink-soft)">IMC</div>
+        <div class="imc-tag" id="imc-dx">Peso normal</div>
+      </div>
+      <div class="mascot-bubble"><div class="face">🍎</div><p id="imc-msg">¡Muy bien! Ahora aprenderemos juntos hábitos saludables.</p></div>
+      <button class="btn mango" onclick="go('modulos')">Comenzar aventura</button>
+    </div>
+  </div>
+
+  <!-- MODULOS -->
+  <div class="screen" id="scr-modulos">
+    <div class="subheader"><span class="back" onclick="back()">←</span><h1>Elige un módulo</h1></div>
+    <div class="scr-pad">
+      <div class="mod-card" onclick="goTab('home')">
+        <div class="ic">🌱</div>
+        <div><h3>Nutrición</h3><p>Nivel 1 de 7 · en progreso</p></div>
+      </div>
+      <div class="mod-card">
+        <div class="ic">🏃</div>
+        <div><h3>Actividad física</h3><p>🔒 Se desbloquea en el nivel 4</p></div>
+      </div>
+      <div class="mod-card locked">
+        <div class="ic">🔒</div>
+        <div><h3>Próximamente</h3><p>Nuevo módulo en camino</p></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- HOME (tab) -->
+  <div class="screen has-nav" id="scr-home">
+    <div class="scr-pad">
+      <div class="topbar"><span class="pill streak">🔥 5</span><span class="pill coin">🪙 240</span><span class="pill heart">❤️ 5</span></div>
+      <p class="hello">Buenos días, Sofía</p>
+      <p class="sub">Nivel 1 · Nutrición</p>
+      <div class="mission">
+        <b>🎯 Misión del día</b>
+        <span>Completa una actividad para ganar monedas.</span>
+        <button class="btn mango" onclick="goTab('sendero')">Ir al sendero</button>
+      </div>
+      <div class="chiprow">
+        <div class="chip" onclick="go('ranking')">🏆<br>Ranking</div>
+        <div class="chip" onclick="go('recompensas')">🎁<br>Recompensas</div>
+        <div class="chip" onclick="goTab('perfil')">👤<br>Mi perfil</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SENDERO (tab) -->
+  <div class="screen has-nav" id="scr-sendero">
+    <div class="scr-pad">
+      <div class="topbar"><span class="pill streak">🔥 5</span><span class="pill coin">🪙 240</span><span class="pill heart">❤️ 5</span></div>
+      <p class="hello">Sendero de Nutrición</p>
+      <div class="mascot-bubble"><div class="face">🍎</div><p>¡Sigamos aprendiendo sobre los alimentos!</p></div>
+      <div class="path-wrap">
+        <span class="decor" style="top:6px;left:6px;">🌳</span>
+        <span class="decor" style="top:70px;right:0;">🌸</span>
+        <span class="decor" style="top:150px;left:0;">🪨</span>
+        <span class="decor" style="top:230px;right:6px;">🌿</span>
+        <span class="decor" style="top:300px;left:4px;">🚩</span>
+        <span class="decor" style="top:380px;right:0;">🌳</span>
+        <span class="decor" style="top:450px;left:2px;">🎁</span>
+        <span class="decor" style="top:530px;right:4px;">🌸</span>
+        <span class="decor" style="top:610px;left:0;">🌿</span>
+
+        <div class="node-row" onclick="openLevel(1)">
+          <div class="node current">🍎</div>
+          <div class="node-label">Nivel 1<small>Conozco los alimentos</small></div>
+        </div>
+        <div class="node-row right" onclick="openLevel(2)">
+          <div class="node locked">🥦</div>
+          <div class="node-label">Nivel 2<small>Descubro los nutrientes</small></div>
+        </div>
+        <div class="node-row" onclick="openLevel(3)">
+          <div class="node locked">🍽️</div>
+          <div class="node-label">Nivel 3<small>Armo mi plato saludable</small></div>
+        </div>
+        <div class="node-row right" onclick="openLevel(4)">
+          <div class="node locked">🏃</div>
+          <div class="node-label">Nivel 4<small>Campeón de actividad física</small></div>
+        </div>
+        <div class="node-row" onclick="openLevel(5)">
+          <div class="node locked">💧</div>
+          <div class="node-label">Nivel 5<small>Cuido mi cuerpo y mi mente</small></div>
+        </div>
+        <div class="node-row right" onclick="openLevel(6)">
+          <div class="node locked">🦷</div>
+          <div class="node-label">Nivel 6<small>Elijo hábitos saludables</small></div>
+        </div>
+        <div class="node-row" onclick="openLevel(7)">
+          <div class="node locked">🦸</div>
+          <div class="node-label">Nivel 7<small>Superhéroe de la salud</small></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- JUEGOS (tab) -->
+  <div class="screen has-nav" id="scr-juegos">
+    <div class="subheader" style="padding-top:14px"><h1>Minijuegos</h1></div>
+    <div class="scr-pad" style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">
+      <div class="mod-card" style="flex-direction:column;text-align:center" onclick="openActividad('drag')"><div class="ic">🥦</div><h3>Arrastrar</h3></div>
+      <div class="mod-card" style="flex-direction:column;text-align:center" onclick="openActividad('vf')"><div class="ic">✅</div><h3>V o F</h3></div>
+      <div class="mod-card" style="flex-direction:column;text-align:center" onclick="openActividad('fill')"><div class="ic">✏️</div><h3>Completa</h3></div>
+      <div class="mod-card" style="flex-direction:column;text-align:center" onclick="openActividad('choice')"><div class="ic">🍽️</div><h3>Mejor opción</h3></div>
+      <div class="mod-card" style="flex-direction:column;text-align:center" onclick="openActividad('wheel')"><div class="ic">🎡</div><h3>Ruleta</h3></div>
+      <div class="mod-card" style="flex-direction:column;text-align:center" onclick="openActividad('memory')"><div class="ic">🧠</div><h3>Memoria</h3></div>
+    </div>
+  </div>
+
+  <!-- PERFIL (tab) -->
+  <div class="screen has-nav" id="scr-perfil">
+    <div class="scr-pad">
+      <div class="profile-head" style="margin-top:14px">
+        <div class="avatar">🦸</div>
+        <div><h2>Sofía</h2><p>Nivel 1 · Explorador de alimentos</p></div>
+      </div>
+      <div class="stat-grid">
+        <div class="s"><b>240</b><span>Monedas</span></div>
+        <div class="s"><b>6</b><span>Actividades</span></div>
+        <div class="s"><b>18</b><span>Correctas</span></div>
+        <div class="s"><b>32 min</b><span>Aprendido</span></div>
+        <div class="s"><b>5 días</b><span>Racha</span></div>
+        <div class="s"><b>1</b><span>Medallas</span></div>
+      </div>
+      <div class="section-title">Mis medallas <a onclick="go('medallas')">Ver todas →</a></div>
+      <div class="medal-grid">
+        <div class="medal"><div class="ico">🥇</div><p>Explorador de frutas</p></div>
+        <div class="medal locked"><div class="ico">🥇</div><p>Rey de verduras</p></div>
+        <div class="medal locked"><div class="ico">🥇</div><p>Campeón del agua</p></div>
+      </div>
+      <button class="btn ghost" style="margin-top:14px" onclick="go('recompensas')">Ver recompensas</button>
+    </div>
+  </div>
+
+  <!-- NIVEL DETALLE -->
+  <div class="screen" id="scr-nivel">
+    <div class="subheader"><span class="back" onclick="back()">←</span><h1>Detalle del nivel</h1></div>
+    <div class="scr-pad">
+      <div class="level-hero"><div class="ic" id="nv-ic">🍎</div><h2 id="nv-title">Nivel 1 · Conozco los alimentos</h2><p>Aprende a reconocer los grupos de alimentos</p></div>
+      <div class="stat-row">
+        <div class="stat-box"><b id="nv-count">7</b><span>Actividades</span></div>
+        <div class="stat-box"><b id="nv-reward">+20</b><span>Monedas</span></div>
+        <div class="stat-box"><b>⭐⭐⭐</b><span>Estrellas</span></div>
+      </div>
+      <button class="btn" onclick="go('lista-actividades')">Ver actividades</button>
+    </div>
+  </div>
+
+  <!-- LISTA ACTIVIDADES -->
+  <div class="screen" id="scr-lista-actividades">
+    <div class="subheader"><span class="back" onclick="back()">←</span><h1>Actividades · Nivel 1</h1></div>
+    <div class="scr-pad">
+      <div class="act-row done" onclick="openActividad('discover')"><div class="ic">🔍</div><div><h4>1. Descubre los alimentos</h4><p>Completada</p></div><span class="check">✓</span></div>
+      <div class="act-row done" onclick="openActividad('drag')"><div class="ic">🥦</div><div><h4>2. ¿A qué grupo pertenece?</h4><p>Completada</p></div><span class="check">✓</span></div>
+      <div class="act-row" onclick="openActividad('vf')"><div class="ic">✅</div><div><h4>3. Verdadero o falso</h4><p>Pendiente</p></div></div>
+      <div class="act-row" onclick="openActividad('fill')"><div class="ic">✏️</div><div><h4>4. Completa la frase</h4><p>Pendiente</p></div></div>
+      <div class="act-row" onclick="openActividad('choice')"><div class="ic">🍽️</div><div><h4>5. La mejor opción</h4><p>Pendiente</p></div></div>
+      <div class="act-row" onclick="openActividad('wheel')"><div class="ic">🎡</div><div><h4>6. Rueda de la alimentación</h4><p>Pendiente</p></div></div>
+      <div class="act-row" onclick="openActividad('memory')"><div class="ic">🧠</div><div><h4>7. Memoria nutritiva</h4><p>Pendiente</p></div></div>
+    </div>
+  </div>
+
+  <!-- ACTIVIDAD -->
+  <div class="screen" id="scr-actividad">
+    <div class="subheader"><span class="back" onclick="back()">←</span><h1 id="act-title">Actividad</h1></div>
+    <div class="scr-pad">
+      <div class="quiz-progress"><span class="done"></span><span class="done"></span><span></span><span></span><span></span></div>
+      <div id="act-body"></div>
+      <button class="btn" style="margin-top:10px" onclick="go('recompensa')">Responder</button>
+    </div>
+  </div>
+
+  <!-- RECOMPENSA -->
+  <div class="screen" id="scr-recompensa">
+    <div class="reward-wrap">
+      <div class="big">🎉</div>
+      <h2>¡Excelente!</h2>
+      <p class="msg">Ganaste por completar la actividad</p>
+      <div class="reward-grid">
+        <div class="reward-item"><div class="ic">⭐</div><b>+3</b></div>
+        <div class="reward-item"><div class="ic">🪙</div><b>+20</b></div>
+        <div class="reward-item"><div class="ic">🏅</div><b>1</b></div>
+      </div>
+      <button class="btn mango" style="width:200px" onclick="go('lista-actividades')">Continuar</button>
+    </div>
+  </div>
+
+  <!-- MEDALLAS -->
+  <div class="screen" id="scr-medallas">
+    <div class="subheader"><span class="back" onclick="back()">←</span><h1>Medallas</h1></div>
+    <div class="scr-pad">
+      <div class="medal-row"><span class="ico">🥇</span><div><h4>Explorador de frutas</h4><p>Aprende 5 datos sobre frutas</p></div><span class="badge ok">Desbloqueada</span></div>
+      <div class="medal-row"><span class="ico">🥇</span><div><h4>Rey o reina de verduras</h4><p>Completa el nivel de verduras</p></div><span class="badge no">Bloqueada</span></div>
+      <div class="medal-row"><span class="ico">🥇</span><div><h4>Campeón del agua</h4><p>Elige agua 10 veces</p></div><span class="badge no">Bloqueada</span></div>
+      <div class="medal-row"><span class="ico">🥇</span><div><h4>Super deportista</h4><p>Completa el módulo de actividad física</p></div><span class="badge no">Bloqueada</span></div>
+      <div class="medal-row"><span class="ico">🥇</span><div><h4>Protector de su corazón</h4><p>Elige grasas saludables 5 veces</p></div><span class="badge no">Bloqueada</span></div>
+      <div class="medal-row"><span class="ico">🥇</span><div><h4>Guardián de buenos hábitos</h4><p>Cumple tu reto saludable 7 días</p></div><span class="badge no">Bloqueada</span></div>
+    </div>
+  </div>
+
+  <!-- RECOMPENSAS -->
+  <div class="screen" id="scr-recompensas">
+    <div class="subheader"><span class="back" onclick="back()">←</span><h1>Recompensas</h1></div>
+    <div class="scr-pad">
+      <div class="stat-row">
+        <div class="stat-box"><b>240</b><span>Monedas</span></div>
+        <div class="stat-box"><b>18</b><span>Estrellas</span></div>
+        <div class="stat-box"><b>1</b><span>Medallas</span></div>
+      </div>
+      <div class="next-prize">
+        <div class="ic">⚽</div>
+        <b>Próximo premio: balón deportivo</b>
+        <span>Te faltan 120 monedas</span>
+        <div class="track"><i style="width:66%"></i></div>
+      </div>
+      <div class="section-title">Premios del top 5</div>
+      <div class="act-row"><div class="ic">🎒</div><div><h4>Kit deportivo</h4><p>Para el puesto 1 al 5</p></div></div>
+      <div class="act-row"><div class="ic">⚽</div><div><h4>Balón oficial</h4><p>Para el puesto 1 al 5</p></div></div>
+    </div>
+  </div>
+
+  <!-- RANKING -->
+  <div class="screen" id="scr-ranking">
+    <div class="subheader"><span class="back" onclick="back()">←</span><h1>Top 5 de la semana</h1></div>
+    <div class="scr-pad">
+      <div class="rank-row me"><span class="pos">🥇</span><div><h4>Sofía (tú)</h4><span>Nivel 1</span></div><b>980</b></div>
+      <div class="rank-row"><span class="pos">🥈</span><div><h4>Mateo</h4><span>Nivel 2</span></div><b>920</b></div>
+      <div class="rank-row"><span class="pos">🥉</span><div><h4>Ana</h4><span>Nivel 1</span></div><b>900</b></div>
+      <div class="rank-row"><span class="pos">4</span><div><h4>Luis</h4><span>Nivel 1</span></div><b>860</b></div>
+      <div class="rank-row"><span class="pos">5</span><div><h4>Emma</h4><span>Nivel 1</span></div><b>810</b></div>
+    </div>
+  </div>
+
+  <nav class="bottom-nav">
+    <label class="lbl-home" onclick="goTab('home')"><span class="ic">🏠</span>Inicio</label>
+    <label class="lbl-sendero" onclick="goTab('sendero')"><span class="ic">🌱</span>Sendero</label>
+    <label class="lbl-juegos" onclick="goTab('juegos')"><span class="ic">🎮</span>Juegos</label>
+    <label class="lbl-perfil" onclick="goTab('perfil')"><span class="ic">👤</span>Perfil</label>
+  </nav>
+</div>
+</div>
+
+<script>
+var stack = ['splash'];
+var appTabs = ['home','sendero','juegos','perfil'];
+
+function render(id){
+  document.querySelectorAll('.screen').forEach(function(s){ s.classList.remove('active'); });
+  document.getElementById('scr-'+id).classList.add('active');
+  var nav = document.querySelector('.bottom-nav');
+  if(appTabs.indexOf(id) > -1){
+    nav.style.display='flex';
+    document.querySelectorAll('.bottom-nav label').forEach(function(l){ l.classList.remove('active'); });
+    document.querySelector('.lbl-'+id).classList.add('active');
+  } else {
+    nav.style.display='none';
+  }
+}
+function go(id){
+  var i = stack.indexOf(id);
+  if(i > -1){ stack = stack.slice(0, i+1); } else { stack.push(id); }
+  render(id);
+}
+function back(){ stack.pop(); var prev = stack.length ? stack[stack.length-1] : 'home'; render(prev); }
+function goTab(id){ stack = [id]; render(id); }
+
+function calcularIMC(){
+  var peso = parseFloat(document.getElementById('r-peso').value) || 28;
+  var alturaCm = parseFloat(document.getElementById('r-estatura').value) || 128;
+  var alturaM = alturaCm/100;
+  var imc = peso/(alturaM*alturaM);
+  document.getElementById('imc-valor').textContent = imc.toFixed(1);
+  var dx = 'Peso normal', msg = '¡Muy bien! Ahora aprenderemos juntos hábitos saludables.';
+  if(imc < 14){ dx='Bajo de peso'; msg='Vamos a aprender juntos a comer mejor para crecer fuerte.'; }
+  else if(imc >= 18){ dx='Sobrepeso'; msg='Vamos a aprender juntos hábitos más saludables.'; }
+  document.getElementById('imc-dx').textContent = dx;
+  document.getElementById('imc-msg').textContent = msg;
+  go('imc');
+}
+
+var NIVELES = {
+  1:{ic:'🍎',title:'Nivel 1 · Conozco los alimentos',count:7,reward:'+20'},
+  2:{ic:'🥦',title:'Nivel 2 · Descubro los nutrientes',count:5,reward:'+20'},
+  3:{ic:'🍽️',title:'Nivel 3 · Armo mi plato saludable',count:4,reward:'+25'},
+  4:{ic:'🏃',title:'Nivel 4 · Campeón de actividad física',count:6,reward:'+30'},
+  5:{ic:'💧',title:'Nivel 5 · Cuido mi cuerpo y mi mente',count:4,reward:'+20'},
+  6:{ic:'🦷',title:'Nivel 6 · Elijo hábitos saludables',count:5,reward:'+25'},
+  7:{ic:'🦸',title:'Nivel 7 · Superhéroe de la salud',count:3,reward:'+50'}
+};
+function openLevel(n){
+  var d = NIVELES[n];
+  document.getElementById('nv-ic').textContent = d.ic;
+  document.getElementById('nv-title').textContent = d.title;
+  document.getElementById('nv-count').textContent = d.count;
+  document.getElementById('nv-reward').textContent = d.reward;
+  go('nivel');
+}
+
+var ACTIVIDADES = {
+  discover:{title:'Descubre los alimentos', body:'<div class="quiz-food">🥛</div><p class="quiz-q">Toca la tarjeta para descubrir qué hace la leche en tu cuerpo</p><div class="card" style="text-align:center;font-weight:800;color:var(--leaf-dark)">Fortalece mis huesos y dientes 🦴</div>'},
+  drag:{title:'¿A qué grupo pertenece?', body:'<div class="quiz-food">🥦</div><p class="quiz-q">Arrastra el brócoli hasta su grupo</p><div class="opt-grid"><div class="opt">🍎 Frutas</div><div class="opt right">🥦 Verduras</div><div class="opt">🍞 Cereales</div><div class="opt">🥛 Lácteos</div></div>'},
+  vf:{title:'Verdadero o falso', body:'<p class="quiz-q">🐟 El pescado ayuda al cerebro y al corazón</p><div class="vf-btns-row"><button class="vf-big">✅ Verdadero</button><button class="vf-big">❌ Falso</button></div>'},
+  fill:{title:'Completa la frase', body:'<p class="fill-sentence">🥩 La carne tiene muchas <span class="blank">?</span></p><div class="word-bank"><span class="word-chip">proteínas</span><span class="word-chip">azúcares</span><span class="word-chip">agua</span></div>'},
+  choice:{title:'¿Cuál es la mejor opción?', body:'<p class="quiz-q">¿Qué elegirías para un desayuno saludable?</p><div class="choice-row"><div class="choice-box right"><div class="ems">🥛🍎🍞</div>Leche, fruta y pan</div><div class="choice-box"><div class="ems">🥤🍬🍩</div>Gaseosa y dulces</div></div>'},
+  wheel:{title:'Rueda de la alimentación', body:'<div class="wheel"><span class="pin">📍</span><span>🥚</span></div><p class="quiz-q">Cayó en huevo · ¿qué aporta?</p><div class="opt-grid"><div class="opt right">Proteínas</div><div class="opt">Mucha azúcar</div><div class="opt">Solo agua</div><div class="opt">Nada</div></div>'},
+  memory:{title:'Memoria nutritiva', body:'<div class="memory-grid"><div class="mem-card matched">🍗</div><div class="mem-card matched">💪</div><div class="mem-card">🥛</div><div class="mem-card back"></div><div class="mem-card back"></div><div class="mem-card">🐟</div><div class="mem-card back"></div><div class="mem-card">🧠</div></div>'}
+};
+function openActividad(type){
+  var a = ACTIVIDADES[type];
+  document.getElementById('act-title').textContent = a.title;
+  document.getElementById('act-body').innerHTML = a.body;
+  go('actividad');
+}
+function afterReward(){
+  var origen = stack[stack.length-2] === 'actividad' ? stack[stack.length-3] : 'nivel';
+  go(origen || 'nivel');
+}
+if('serviceWorker' in navigator){ window.addEventListener('load', function(){ navigator.serviceWorker.register('service-worker.js').catch(function(){}); }); }
+</script>
+</div>
+</body>
+</html>
